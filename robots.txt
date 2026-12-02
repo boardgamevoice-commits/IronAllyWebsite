@@ -1,4 +1,4 @@
-# AI discovery policy for IronAlly
+# AI discovery policy for Liftpen
 # Search & citation crawlers: always allowed
 User-agent: OAI-SearchBot
 Allow: /
@@ -52,4 +52,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://ironally.netlify.app/sitemap.xml
+Sitemap: https://liftpen.netlify.app/sitemap.xml
