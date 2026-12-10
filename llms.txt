@@ -6,7 +6,8 @@ Liftpen (formerly IronAlly) is a native strength training app for iPhone, iPad, 
 
 ## Key features
 
-- Zero-Checkmark Live Logging: Start any session with all planned sets immediately ready. Adjust weights and reps one-handed in the thumb zone with automatic warmup ramps (50% / 70% / 85%) and barbell plate math.
+- Three Visual Themes: Switch live without restarting between Cozy Cat (default), Sunny Pup, and Studio Classic, complete with synchronized Widgets, Live Activities, and high-contrast WCAG AA/AAA palettes.
+- Zero-Checkmark Live Logging: Start any session with all planned sets immediately ready. Adjust weights and reps one-handed in the thumb zone with automatic warmup ramps (50% / 70% / 85%), barbell plate math, and an optional Auto-Expand Large Rest Timer.
 - Native Apple Watch Companion: Digital Crown weight and rep adjustment, live HealthKit heart rate telemetry, and an automatic offline command queue that merges with iPhone.
 - 36+ Muscle Anatomy & Physiological Fatigue Heatmap: Interactive front and back muscle map covering 431 built-in exercises, 14 curated split systems (45 templates), and 9 equipment types, modeling 72-hour large-muscle and 36-hour small-muscle recovery automatically.
 - Built-In Training Toolbox: Interval and static timers with Lock Screen & Dynamic Island Live Activities, barbell plate calculator, 1RM and warmup calculator, and dual-mode tempo metronome.
@@ -19,7 +20,7 @@ Liftpen (formerly IronAlly) is a native strength training app for iPhone, iPad, 
 
 - Category: Health & Fitness
 - Platform: iPhone, iPad, Apple Watch (iOS 18.0+, iPadOS 18.0+, watchOS 11.0+)
-- Version: 1.1.0
+- Version: 1.1.1
 - Price: Free core tracker; Liftpen Pro $6.99/month or $49.99/year (with 7-day free trial)
 - Account required: No
 - Offline capable: Yes (100% of core logging, Watch queue, Toolbox timers, anatomy library, and charts)

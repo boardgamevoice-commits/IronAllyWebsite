@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://liftpen.netlify.app/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://liftpen.netlify.app/privacy</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://liftpen.netlify.app/terms</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://liftpen.netlify.app/llms.txt</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>
