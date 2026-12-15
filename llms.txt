@@ -1,14 +1,16 @@
 # Liftpen: Workout Tracker & Log
 
-> Liftpen is an iPhone, iPad, and Apple Watch workout tracker and gym log combining an interactive 36+ muscle anatomy heatmap, 431 exercises, zero-checkmark offline strength logging, a Training Toolbox, Apple Health CNS recovery readiness, and an on-demand AI coach.
+> Liftpen is an iPhone, iPad, and Apple Watch workout tracker and gym log combining a dual-layer interactive workout calendar, four live visual themes with an optional desktop companion pet, an interactive 36+ muscle anatomy heatmap across 431 exercises, zero-checkmark offline strength logging, full-chain exercise notes, a Training Toolbox, Apple Health CNS recovery readiness, and an on-demand AI coach.
 
 Liftpen (formerly IronAlly) is a native strength training app for iPhone, iPad, and Apple Watch built for 100% offline use in basement gyms with zero account required, zero third-party ads, and optional iCloud Private Database sync.
 
 ## Key features
 
-- Three Visual Themes: Switch live without restarting between Cozy Cat (default), Sunny Pup, and Studio Classic, complete with synchronized Widgets, Live Activities, and high-contrast WCAG AA/AAA palettes.
-- Zero-Checkmark Live Logging: Start any session with all planned sets immediately ready. Adjust weights and reps one-handed in the thumb zone with automatic warmup ramps (50% / 70% / 85%), barbell plate math, and an optional Auto-Expand Large Rest Timer.
-- Native Apple Watch Companion: Digital Crown weight and rep adjustment, live HealthKit heart rate telemetry, and an automatic offline command queue that merges with iPhone.
+- Dual-Layer Interactive Workout Calendar: Interactive 7-day weekly bar on the Home tab paired with an expandable continuous 79-week vertical Monthly Calendar featuring 3-tier zoom (Compact, Titles, Exercises), WCAG-calibrated routine color tags and short badges, custom activity scheduling with Apple Health reconciliation, deload ribbons, and JSON backup sync.
+- Four Visual Themes & Desktop Companion Pet: Switch live without restarting between Cozy Cat (default), Sunny Pup, Lizard Mode, and Studio Classic, complete with synchronized Widgets, Live Activities, high-contrast WCAG AA/AAA palettes, and an optional frameless Desktop Companion Pet with four time-of-day rhythms and edge-peek docking.
+- Zero-Checkmark Live Logging & Full-Chain Notes: Start any session with all planned sets immediately ready. Adjust weights and reps one-handed in the thumb zone with automatic warmup ramps (50% / 70% / 85%), barbell plate math, optional Auto-Expand Large Rest Timer, and routine/per-exercise notes that travel from templates into live workouts and history snapshots.
+- Recovery-Aware Pre-Workout Progression Advisor: Evaluates steady progression tenure alongside Apple Health CNS readiness, local muscle fatigue, and joint discomfort guardrails for one-tap load adjustments with instant undo and 7-day snooze.
+- Native Apple Watch Companion: Digital Crown weight, rep, and timed-exercise duration adjustment, wrist hold timers, live HealthKit heart rate telemetry, and an automatic offline command queue that merges with iPhone.
 - 36+ Muscle Anatomy & Physiological Fatigue Heatmap: Interactive front and back muscle map covering 431 built-in exercises, 14 curated split systems (45 templates), and 9 equipment types, modeling 72-hour large-muscle and 36-hour small-muscle recovery automatically.
 - Built-In Training Toolbox: Interval and static timers with Lock Screen & Dynamic Island Live Activities, barbell plate calculator, 1RM and warmup calculator, and dual-mode tempo metronome.
 - Periodization & Self-Evolving Templates: Program deload weeks, back-off sets, triple progression, and plateau alerts while Bad-Day Protection guards your progressive overload baseline.
@@ -20,10 +22,10 @@ Liftpen (formerly IronAlly) is a native strength training app for iPhone, iPad, 
 
 - Category: Health & Fitness
 - Platform: iPhone, iPad, Apple Watch (iOS 18.0+, iPadOS 18.0+, watchOS 11.0+)
-- Version: 1.1.1
+- Version: 1.1.2
 - Price: Free core tracker; Liftpen Pro $6.99/month or $49.99/year (with 7-day free trial)
 - Account required: No
-- Offline capable: Yes (100% of core logging, Watch queue, Toolbox timers, anatomy library, and charts)
+- Offline capable: Yes (100% of core logging, workout calendar, Watch queue, Toolbox timers, anatomy library, and charts)
 - Ads / third-party tracking: None
 - Medical device: No (general fitness and strength training tool only)
 
@@ -43,11 +45,11 @@ Yes. All core workout logging, 431-exercise anatomy guides, Apple Watch logging,
 
 ### How is Liftpen different from Strong or Hevy?
 
-Liftpen eliminates redundant set-completion checkmarks so planned sets are editable immediately, includes an interactive 36+ muscle anatomy fatigue heatmap (72h large / 36h small muscle recovery model) across 431 exercises, ships a native Apple Watch app and Training Toolbox, calculates daily CNS recovery readiness from Apple Health HRV and sleep stages, and offers optional on-demand AI load calibration, camera scans, and video form analysis.
+Liftpen eliminates redundant set-completion checkmarks so planned sets are editable immediately, adds a dual-layer weekly and 79-week zoomable workout calendar, includes an interactive 36+ muscle anatomy fatigue heatmap (72h large / 36h small recovery model) across 431 exercises, ships a native Apple Watch app (strength and timed exercises), recovery-aware pre-workout progression suggestions, full-chain exercise notes, and optional on-demand AI load calibration, camera scans, and video form analysis.
 
 ### Does Liftpen include an Apple Watch app and iCloud sync?
 
-Yes. Liftpen includes a native watchOS 11+ companion app with Digital Crown weight and rep adjustment, live heart rate telemetry, and an offline command queue that merges seamlessly with iPhone. Optional iCloud Private Database sync keeps your workouts and templates updated across your personal Apple devices with zero third-party servers.
+Yes. Liftpen includes a native watchOS 11+ companion app with Digital Crown weight, rep, and timed-exercise duration controls, wrist hold timers, live heart rate telemetry, and an offline command queue that merges seamlessly with iPhone. Optional iCloud Private Database sync keeps your workouts and templates updated across your personal Apple devices with zero third-party servers.
 
 ### Where is my Apple Health and workout data stored?
 
@@ -59,4 +61,4 @@ No. Liftpen is a strength training and general wellness tracking app designed fo
 
 ### How much does Liftpen cost and which languages are supported?
 
-Core workout logging, the 431-exercise anatomy library, 14 split systems, Apple Watch app, Training Toolbox, fatigue heatmaps, Live Activities, iCloud sync, and JSON/CSV backups are free. Liftpen Pro ($6.99/month or $49.99/year with a 7-day free trial) unlocks optional AI Coach features. The app natively supports 9 languages: English, Simplified & Traditional Chinese, Japanese, Korean, German, French, Spanish, and Portuguese.
+Core workout logging, the dual-layer workout calendar, four visual themes (Cozy Cat, Sunny Pup, Lizard Mode, Studio Classic) with desktop companion pet, 431-exercise anatomy library, 14 split systems, Apple Watch app, Training Toolbox, fatigue heatmaps, Live Activities, iCloud sync, and JSON/CSV backups are free. Liftpen Pro ($6.99/month or $49.99/year with a 7-day free trial) unlocks optional AI Coach features. The app natively supports 9 languages.
