@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shared Workout Routine — Liftpen</title>
+  <meta name="description" content="Preview this shared strength training routine and import it in one tap into Liftpen for iPhone, iPad, and Apple Watch." />
+  <meta property="og:title" content="Shared Workout Routine · Liftpen" />
+  <meta property="og:description" content="View exercises, sets, target loads, and rest intervals — or import directly into Liftpen with one tap." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://liftpen.netlify.app/assets/app-icon.png" />
+  <!-- Deliberately omit static apple-itunes-app meta so Safari shows the native Universal Link banner preserving the full routine URL. -->
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/index.css" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    .inapp-banner {
+      display: none;
+      background: linear-gradient(135deg, #0F172A, #1E293B);
+      color: #F8FAFC;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .inapp-banner.visible { display: block; }
+    .inapp-banner-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .inapp-arrow {
+      flex-shrink: 0;
+      font-weight: 800;
+      color: #38BDF8;
+      white-space: nowrap;
+    }
+
+    .routine-main {
+      padding: 28px 0 64px;
+    }
+    .routine-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .routine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .routine-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .routine-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-dark);
+      margin-bottom: 6px;
+    }
+    .routine-title {
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-weight: 850;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .unit-segment {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .unit-btn.active {
+      background: var(--surface);
+      color: var(--brand-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .muscle-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 850;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .note-box {
+      background: #F8FAFC;
+      border-left: 3px solid var(--brand);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cta-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .cta-stack .btn-primary,
+    .cta-stack .btn-secondary {
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+    .install-hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .util-btn {
+      flex: 1;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .util-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+    .util-btn.copied {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #059669;
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 14px;
+    }
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ex-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ex-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ex-index {
+      flex-shrink: 0;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ex-index.superset {
+      background: #7C3AED;
+      color: #FFFFFF;
+    }
+    .ex-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .ex-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .meta-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .meta-chip.rule {
+      background: #EEF2FF;
+      color: #4338CA;
+    }
+    .ex-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .set-rows {
+      display: grid;
+      gap: 6px;
+    }
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 0.9rem;
+    }
+    .set-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .set-num {
+      font-weight: 700;
+      color: var(--text-soft);
+      min-width: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    .set-type-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .st-warmup { background: #FEF3C7; color: #B45309; }
+    .st-dropset { background: #E0E7FF; color: #4338CA; }
+    .st-failure { background: #FEE2E2; color: #B91C1C; }
+    .st-restpause { background: #FCE7F3; color: #9D174D; }
+    .st-backoff { background: #DCFCE7; color: #15803D; }
+
+    .set-target {
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .state-card h1 {
+      font-size: 1.45rem;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+    .state-card p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+    }
+    .state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .routine-card { padding: 18px; }
+      .cta-stack { grid-template-columns: 1fr; }
+      .routine-top { flex-direction: column; align-items: stretch; }
+      .unit-segment { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div id="inappBanner" class="inapp-banner" role="region" aria-label="Browser opening hint">
+    <div class="inapp-banner-inner">
+      <div>
+        <span class="en-only">Already have Liftpen? Tap <strong>&ldquo;···&rdquo;</strong> in the top-right &rarr; <strong>Open in Safari</strong>, then tap the top Liftpen banner to import directly.</span>
+        <span class="zh-only">已安装 Liftpen？点击右上角 <strong>「···」</strong> &rarr; <strong>在默认浏览器 / Safari 中打开</strong>，再点顶部 Liftpen 横幅即可一键导入。</span>
+      </div>
+      <span class="inapp-arrow">&nearr;</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img class="brand-icon" src="/assets/app-icon.png" alt="Liftpen App Icon" />
+        <span>Liftpen</span>
+      </a>
+      <button id="langToggle" class="lang-toggle" type="button">中文 / EN</button>
+    </div>
+  </header>
+
+  <main class="routine-main">
+    <div class="routine-shell">
+      <section id="loadingState" class="state-card">
+        <h1>
+          <span class="en-only">Loading workout routine…</span>
+          <span class="zh-only">正在解析训练计划…</span>
+        </h1>
+        <p>
+          <span class="en-only">Decoded 100% locally in your browser. Zero tracking, zero server storage.</span>
+          <span class="zh-only">所有数据仅在本地浏览器解码，绝不上传服务器。</span>
+        </p>
+      </section>
+
+      <section id="errorState" class="state-card hidden">
+        <h1 id="errorTitle"></h1>
+        <p id="errorDesc"></p>
+        <div class="state-actions">
+          <a id="fallbackOpenBtn" class="btn-primary hidden" href="#">
+            <span class="en-only">Open in Liftpen</span>
+            <span class="zh-only">在 Liftpen 中打开</span>
+          </a>
+          <a class="btn-primary" href="https://apps.apple.com/app/id6838532245" rel="noopener noreferrer">
+            <span class="en-only">Download on the App Store</span>
+            <span class="zh-only">前往 App Store 下载</span>
+          </a>
+          <a class="btn-secondary" href="/">
+            <span class="en-only">Explore Liftpen</span>
+            <span class="zh-only">返回 Liftpen 官网</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="routineView" class="hidden">
+        <div class="routine-card">
+          <div class="routine-top">
+            <div>
+              <div class="routine-kicker">
+                <span class="en-only">Liftpen Shared Routine</span>
+                <span class="zh-only">Liftpen 分享训练计划</span>
+              </div>
+              <h1 id="routineTitle" class="routine-title"></h1>
+            </div>
+            <div class="unit-segment" role="group" aria-label="Weight unit">
+              <button id="unitKgBtn" class="unit-btn active" type="button">kg</button>
+              <button id="unitLbsBtn" class="unit-btn" type="button">lbs</button>
+            </div>
+          </div>
+
+          <div id="musclePills" class="pill-row hidden"></div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div id="statExercises" class="stat-val">0</div>
+              <div class="stat-lbl">
+                <span class="en-only">Exercises</span>
+                <span class="zh-only">动作数</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div id="statSets" class="stat-val">0</div>
+              <div class="stat-lbl">
+                <span class="en-only">Total Sets</span>
+                <span class="zh-only">总组数</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div id="statDuration" class="stat-val">0m</div>
+              <div class="stat-lbl">
+                <span class="en-only">Est. Duration</span>
+                <span class="zh-only">预估时长</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="routineNotes" class="note-box hidden"></div>
+
+          <div class="cta-stack">
+            <a id="openInAppBtn" class="btn-primary" href="#">
+              <span class="en-only">Open in Liftpen</span>
+              <span class="zh-only">在 Liftpen 中打开</span>
+            </a>
+            <a class="btn-secondary" href="https://apps.apple.com/app/id6838532245" rel="noopener noreferrer">
+              <span class="en-only">Download on App Store</span>
+              <span class="zh-only">前往 App Store 下载</span>
+            </a>
+          </div>
+
+          <p class="install-hint">
+            <span class="en-only">New to Liftpen? Install from the App Store, then return to your chat and tap this link again to import.</span>
+            <span class="zh-only">尚未安装 Liftpen？从 App Store 下载后，回到聊天再次点击此链接即可一键导入。</span>
+          </p>
+
+          <div class="utility-bar">
+            <button id="copyTextBtn" class="util-btn" type="button">
+              <span id="copyTextLabel"></span>
+            </button>
+            <button id="downloadFileBtn" class="util-btn" type="button">
+              <span class="en-only">Download .wbtemplate</span>
+              <span class="zh-only">下载 .wbtemplate 文件</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="exerciseList" class="exercise-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 DevFang · Liftpen</div>
+      <div class="footer-links">
+        <a href="/"><span class="en-only">Home</span><span class="zh-only">首页</span></a>
+        <a href="/privacy"><span class="en-only">Privacy Policy</span><span class="zh-only">隐私政策</span></a>
+        <a href="/terms"><span class="en-only">Terms of Use</span><span class="zh-only">使用条款</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* === LIFTPEN_DECODER_START === */
+      const MAX_COMPRESSED_BYTES = 64 * 1024;
+      const MAX_DECOMPRESSED_BYTES = 256 * 1024;
+      const LEGACY_DEEP_LINK_MAX_JSON_BYTES = 8 * 1024;
+
+      function parseParamPairs(raw) {
+        if (!raw) return [];
+        const clean = raw.replace(/^[#?]/, '');
+        if (!clean) return [];
+        const out = [];
+        for (const part of clean.split('&')) {
+          if (!part) continue;
+          const idx = part.indexOf('=');
+          if (idx <= 0) continue;
+          const name = part.slice(0, idx).toLowerCase();
+          const value = part.slice(idx + 1);
+          out.push({ name, value });
+        }
+        return out;
+      }
+
+      function decodeFlexibleBase64(raw, maxDecodedBytes) {
+        if (!raw || typeof raw !== 'string') return { bytes: null, error: 'INVALID' };
+        const trimmed = raw.trim();
+        if (!trimmed) return { bytes: null, error: 'INVALID' };
+        const maxBase64Chars = Math.ceil(maxDecodedBytes * 4 / 3) + 16;
+        if (trimmed.length > maxBase64Chars * 3) {
+          return { bytes: null, error: 'TOO_LARGE' };
+        }
+
+        const candidates = [trimmed];
+        try {
+          const unescaped = decodeURIComponent(trimmed);
+          if (unescaped && unescaped !== trimmed) {
+            candidates.push(unescaped);
+          }
+        } catch (_) {}
+
+        let sawTooLarge = false;
+        for (const candidate of candidates) {
+          let normalized = candidate
+            .replace(/ /g, '+')
+            .replace(/-/g, '+')
+            .replace(/_/g, '/')
+            .replace(/[\r\n\t]/g, '');
+          if (normalized.length > maxBase64Chars) {
+            sawTooLarge = true;
+            continue;
+          }
+          const rem = normalized.length % 4;
+          if (rem === 1) continue;
+          if (rem !== 0) {
+            normalized += '='.repeat(4 - rem);
+          }
+          try {
+            const binary = atob(normalized);
+            if (binary.length === 0) continue;
+            if (binary.length > maxDecodedBytes) {
+              sawTooLarge = true;
+              continue;
+            }
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            return { bytes, error: null };
+          } catch (_) {
+            continue;
+          }
+        }
+        return { bytes: null, error: sawTooLarge ? 'TOO_LARGE' : 'INVALID' };
+      }
+
+      function encodeBase64Standard(bytes) {
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function encodeBase64URL(bytes) {
+        return encodeBase64Standard(bytes)
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+      }
+
+      async function decompressRawDeflateBounded(compressedBytes, maxOutputBytes) {
+        if (typeof DecompressionStream !== 'function') {
+          const err = new Error('UNSUPPORTED_BROWSER');
+          err.code = 'UNSUPPORTED_BROWSER';
+          throw err;
+        }
+        if (!compressedBytes || compressedBytes.byteLength === 0) {
+          const err = new Error('EMPTY_PAYLOAD');
+          err.code = 'EMPTY_PAYLOAD';
+          throw err;
+        }
+        if (compressedBytes.byteLength > MAX_COMPRESSED_BYTES) {
+          const err = new Error('COMPRESSED_TOO_LARGE');
+          err.code = 'COMPRESSED_TOO_LARGE';
+          throw err;
+        }
+
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        const reader = ds.readable.getReader();
+
+        const writePromise = (async () => {
+          try {
+            await writer.write(compressedBytes);
+            await writer.close();
+          } catch (_) {
+            // Reader may abort/cancel early on size cap or corrupt stream.
+          }
+        })();
+
+        const chunks = [];
+        let totalBytes = 0;
+
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value && value.byteLength > 0) {
+              totalBytes += value.byteLength;
+              if (totalBytes > maxOutputBytes) {
+                try { await reader.cancel('Output cap exceeded'); } catch (_) {}
+                try { await writer.abort('Output cap exceeded'); } catch (_) {}
+                const err = new Error('PAYLOAD_TOO_LARGE');
+                err.code = 'PAYLOAD_TOO_LARGE';
+                throw err;
+              }
+              chunks.push(value);
+            }
+          }
+        } finally {
+          try { reader.releaseLock(); } catch (_) {}
+          await writePromise;
+        }
+
+        if (totalBytes === 0) {
+          const err = new Error('EMPTY_DECOMPRESSED');
+          err.code = 'EMPTY_DECOMPRESSED';
+          throw err;
+        }
+
+        const merged = new Uint8Array(totalBytes);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return merged;
+      }
+
+      function validateTemplateDTO(obj) {
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+        if (typeof obj.name !== 'string') return false;
+        if (!Array.isArray(obj.exercises)) return false;
+        for (const ex of obj.exercises) {
+          if (!ex || typeof ex !== 'object' || Array.isArray(ex)) return false;
+          if (ex.sets !== undefined && ex.sets !== null) {
+            if (!Array.isArray(ex.sets)) return false;
+            for (const s of ex.sets) {
+              if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
+            }
+          }
+        }
+        return true;
+      }
+
+      async function decodeRoutineFromParts(hashStr, searchStr) {
+        const sources = [parseParamPairs(hashStr), parseParamPairs(searchStr)];
+        let lastErrorCode = 'MISSING_PAYLOAD';
+        let rawZToken = null;
+        let lastCompressedBytes = null;
+
+        for (const params of sources) {
+          const zParam = params.find((p) => p.name === 'z');
+          if (zParam && zParam.value) {
+            rawZToken = rawZToken || zParam.value;
+            const decoded = decodeFlexibleBase64(zParam.value, MAX_COMPRESSED_BYTES);
+            if (!decoded.bytes) {
+              lastErrorCode = decoded.error === 'TOO_LARGE' ? 'COMPRESSED_TOO_LARGE' : 'INVALID_PAYLOAD';
+            } else {
+              const compressed = decoded.bytes;
+              lastCompressedBytes = lastCompressedBytes || compressed;
+              try {
+                const jsonBytes = await decompressRawDeflateBounded(compressed, MAX_DECOMPRESSED_BYTES);
+                const jsonText = new TextDecoder('utf-8', { fatal: true }).decode(jsonBytes);
+                const dto = JSON.parse(jsonText);
+                if (validateTemplateDTO(dto)) {
+                  return { dto, jsonBytes, compressedBytes: compressed, rawZToken };
+                }
+                lastErrorCode = 'INVALID_SCHEMA';
+              } catch (err) {
+                lastErrorCode = (err && err.code) || 'DECOMPRESS_FAILED';
+                if (lastErrorCode === 'UNSUPPORTED_BROWSER') {
+                  return { errorCode: lastErrorCode, compressedBytes: compressed, rawZToken };
+                }
+              }
+            }
+          }
+
+          const dataParam = params.find((p) => p.name === 'data');
+          if (dataParam && dataParam.value) {
+            const decoded = decodeFlexibleBase64(dataParam.value, MAX_DECOMPRESSED_BYTES);
+            if (!decoded.bytes) {
+              lastErrorCode = decoded.error === 'TOO_LARGE' ? 'PAYLOAD_TOO_LARGE' : 'INVALID_PAYLOAD';
+            } else {
+              const jsonBytes = decoded.bytes;
+              try {
+                const jsonText = new TextDecoder('utf-8', { fatal: true }).decode(jsonBytes);
+                const dto = JSON.parse(jsonText);
+                if (validateTemplateDTO(dto)) {
+                  return { dto, jsonBytes, compressedBytes: null, rawZToken };
+                }
+                lastErrorCode = 'INVALID_SCHEMA';
+              } catch (_) {
+                lastErrorCode = 'INVALID_JSON';
+              }
+            }
+          }
+        }
+
+        return { errorCode: lastErrorCode, compressedBytes: lastCompressedBytes, rawZToken };
+      }
+
+      function buildLiftpenDeepLink(jsonBytes, compressedBytes, rawZToken) {
+        if (jsonBytes && jsonBytes.byteLength <= LEGACY_DEEP_LINK_MAX_JSON_BYTES) {
+          const b64 = encodeBase64Standard(jsonBytes);
+          return 'liftpen://template?data=' + encodeURIComponent(b64);
+        }
+        if (compressedBytes) {
+          return 'liftpen://template?z=' + encodeBase64URL(compressedBytes);
+        }
+        if (rawZToken) {
+          return 'liftpen://template?z=' + encodeURIComponent(rawZToken);
+        }
+        return 'liftpen://workout';
+      }
+      /* === LIFTPEN_DECODER_END === */
+
+      // Complete 18 MuscleGroup + legacy sub-head dictionary (EN / ZH)
+      const MUSCLE_DICT = {
+        chest: { en: 'Chest', zh: '胸部' },
+        pecs: { en: 'Chest', zh: '胸部' },
+        pectoralis_major: { en: 'Chest', zh: '胸部' },
+        chest_upper: { en: 'Chest', zh: '胸部' },
+        chest_middle: { en: 'Chest', zh: '胸部' },
+        chest_lower: { en: 'Chest', zh: '胸部' },
+        delts_anterior: { en: 'Front Delts', zh: '三角肌前束' },
+        anterior_deltoid: { en: 'Front Delts', zh: '三角肌前束' },
+        front_delts: { en: 'Front Delts', zh: '三角肌前束' },
+        delts_lateral: { en: 'Side Delts', zh: '三角肌中束' },
+        lateral_deltoid: { en: 'Side Delts', zh: '三角肌中束' },
+        side_delts: { en: 'Side Delts', zh: '三角肌中束' },
+        delts_posterior: { en: 'Rear Delts', zh: '三角肌后束' },
+        posterior_deltoid: { en: 'Rear Delts', zh: '三角肌后束' },
+        rear_delts: { en: 'Rear Delts', zh: '三角肌后束' },
+        rotator_cuff: { en: 'Rear Delts', zh: '三角肌后束' },
+        biceps: { en: 'Biceps', zh: '肱二头肌' },
+        biceps_brachii: { en: 'Biceps', zh: '肱二头肌' },
+        biceps_long_head: { en: 'Biceps', zh: '肱二头肌' },
+        biceps_short_head: { en: 'Biceps', zh: '肱二头肌' },
+        brachialis: { en: 'Biceps', zh: '肱二头肌' },
+        triceps: { en: 'Triceps', zh: '肱三头肌' },
+        triceps_brachii: { en: 'Triceps', zh: '肱三头肌' },
+        triceps_long_head: { en: 'Triceps', zh: '肱三头肌' },
+        triceps_lateral_head: { en: 'Triceps', zh: '肱三头肌' },
+        triceps_medial_head: { en: 'Triceps', zh: '肱三头肌' },
+        forearms: { en: 'Forearms', zh: '前臂' },
+        brachioradialis: { en: 'Forearms', zh: '前臂' },
+        forearms_flexors: { en: 'Forearms', zh: '前臂' },
+        forearms_extensors: { en: 'Forearms', zh: '前臂' },
+        abs: { en: 'Abs', zh: '腹肌' },
+        rectus_abdominis: { en: 'Abs', zh: '腹肌' },
+        abdominals: { en: 'Abs', zh: '腹肌' },
+        transverse_abdominis: { en: 'Abs', zh: '腹肌' },
+        obliques: { en: 'Obliques', zh: '腹斜肌' },
+        lats: { en: 'Lats', zh: '背阔肌' },
+        latissimus_dorsi: { en: 'Lats', zh: '背阔肌' },
+        lats_upper: { en: 'Lats', zh: '背阔肌' },
+        lats_lower: { en: 'Lats', zh: '背阔肌' },
+        teres_major: { en: 'Lats', zh: '背阔肌' },
+        traps: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        trapezius: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        traps_upper: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        traps_middle: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        traps_lower: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        rhomboids: { en: 'Traps & Upper Back', zh: '斜方肌 / 上背' },
+        lower_back: { en: 'Lower Back', zh: '下背 / 竖脊肌' },
+        erector_spinae: { en: 'Lower Back', zh: '下背 / 竖脊肌' },
+        quads: { en: 'Quads', zh: '股四头肌' },
+        quadriceps: { en: 'Quads', zh: '股四头肌' },
+        quads_rectus_femoris: { en: 'Quads', zh: '股四头肌' },
+        quads_vastus_lateralis: { en: 'Quads', zh: '股四头肌' },
+        hamstrings: { en: 'Hamstrings', zh: '腘绳肌' },
+        glutes: { en: 'Glutes', zh: '臀肌' },
+        gluteus_maximus: { en: 'Glutes', zh: '臀肌' },
+        gluteus_medius: { en: 'Glutes', zh: '臀肌' },
+        calves: { en: 'Calves', zh: '小腿' },
+        calves_gastrocnemius: { en: 'Calves', zh: '小腿' },
+        adductors: { en: 'Adductors', zh: '大腿内收肌' },
+        neck: { en: 'Neck', zh: '颈部' }
+      };
+
+      const SET_TYPE_DICT = {
+        normal: null,
+        n: null,
+        warmup: { en: 'Warmup', zh: '热身', cls: 'st-warmup', short: 'W' },
+        w: { en: 'Warmup', zh: '热身', cls: 'st-warmup', short: 'W' },
+        dropset: { en: 'Drop', zh: '递减', cls: 'st-dropset', short: 'D' },
+        drop: { en: 'Drop', zh: '递减', cls: 'st-dropset', short: 'D' },
+        d: { en: 'Drop', zh: '递减', cls: 'st-dropset', short: 'D' },
+        failure: { en: 'Failure', zh: '力竭', cls: 'st-failure', short: 'F' },
+        fail: { en: 'Failure', zh: '力竭', cls: 'st-failure', short: 'F' },
+        f: { en: 'Failure', zh: '力竭', cls: 'st-failure', short: 'F' },
+        restpause: { en: 'Rest-Pause', zh: '休息暂停', cls: 'st-restpause', short: 'RP' },
+        'rest-pause': { en: 'Rest-Pause', zh: '休息暂停', cls: 'st-restpause', short: 'RP' },
+        rest_pause: { en: 'Rest-Pause', zh: '休息暂停', cls: 'st-restpause', short: 'RP' },
+        rp: { en: 'Rest-Pause', zh: '休息暂停', cls: 'st-restpause', short: 'RP' },
+        backoff: { en: 'Back-off', zh: '退阶', cls: 'st-backoff', short: 'B' },
+        'back-off': { en: 'Back-off', zh: '退阶', cls: 'st-backoff', short: 'B' },
+        back_off: { en: 'Back-off', zh: '退阶', cls: 'st-backoff', short: 'B' },
+        b: { en: 'Back-off', zh: '退阶', cls: 'st-backoff', short: 'B' }
+      };
+
+      const PROGRESSION_DICT = {
+        strict_double_progression: { en: 'Strict Double', zh: '严格双渐进' },
+        top_set_double_progression: { en: 'Top-Set', zh: '顶组双渐进' },
+        linear_progression: { en: 'Linear 5×5', zh: '线性加重' },
+        amrap_greyskull: { en: 'AMRAP', zh: 'AMRAP 末组力竭' },
+        triple_progression: { en: 'Triple Progression', zh: '三阶渐进' },
+        manual: { en: 'Manual', zh: '手动记录' }
+      };
+
+      const state = {
+        lang: 'en',
+        unit: 'kg',
+        dto: null,
+        jsonBytes: null,
+        compressedBytes: null,
+        rawZToken: null,
+        errorCode: null,
+        copiedTimer: null
+      };
+
+      function getLang() {
+        return state.lang === 'zh' ? 'zh' : 'en';
+      }
+
+      function normalizeKey(raw) {
+        return String(raw || '').trim().toLowerCase().replace(/-/g, '_');
+      }
+
+      function labelMuscle(raw) {
+        const key = normalizeKey(raw);
+        if (!key) return '';
+        const entry = MUSCLE_DICT[key];
+        if (entry) return entry[getLang()];
+        return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function resolveSetType(raw) {
+        const key = String(raw || '').trim().toLowerCase();
+        return SET_TYPE_DICT[key] || null;
+      }
+
+      function labelProgression(ex) {
+        const raw = (ex.progressionConfig && ex.progressionConfig.rule) || ex.progressionRuleRaw;
+        if (!raw) return '';
+        const entry = PROGRESSION_DICT[String(raw).trim().toLowerCase()];
+        return entry ? entry[getLang()] : '';
+      }
+
+      function formatNumber(n) {
+        const rounded = Math.round(n * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function formatWeight(kg) {
+        const val = Number(kg) || 0;
+        if (val <= 0) {
+          return getLang() === 'zh' ? '自重' : 'Bodyweight';
+        }
+        if (state.unit === 'lbs') {
+          return formatNumber(val * 2.20462262185) + ' lbs';
+        }
+        return formatNumber(val) + ' kg';
+      }
+
+      function formatDuration(seconds) {
+        const total = Math.max(0, Math.round(Number(seconds) || 0));
+        const mins = Math.floor(total / 60);
+        const secs = total % 60;
+        if (mins > 0 && secs > 0) return mins + 'm ' + secs + 's';
+        if (mins > 0) return mins + 'm';
+        return secs + 's';
+      }
+
+      function formatDistance(meters) {
+        const m = Number(meters) || 0;
+        if (state.unit === 'lbs') {
+          if (m >= 400) {
+            return formatNumber(m / 1609.344) + ' mi';
+          }
+          return Math.round(m * 3.28084) + ' ft';
+        }
+        if (m >= 1000) {
+          return formatNumber(m / 1000) + ' km';
+        }
+        return Math.round(m) + ' m';
+      }
+
+      function formatSetTarget(s) {
+        const dist = Number(s.distanceMeters) || 0;
+        const dur = Number(s.durationSeconds) || 0;
+        const reps = Number(s.targetReps) || 0;
+        if (dist > 0) {
+          const distStr = formatDistance(dist);
+          return dur > 0 ? distStr + ' · ' + formatDuration(dur) : distStr;
+        }
+        if (dur > 0 && reps === 0) {
+          return formatDuration(dur);
+        }
+        return formatWeight(s.targetWeightKg) + ' × ' + reps;
+      }
+
+      function orderedExercises(dto) {
+        return (Array.isArray(dto.exercises) ? dto.exercises : [])
+          .slice()
+          .sort((a, b) => (Number(a.orderIndex) || 0) - (Number(b.orderIndex) || 0));
+      }
+
+      function computeSupersetLabel(index, list) {
+        const rawGroup = list[index] && typeof list[index].supersetGroupId === 'string'
+          ? list[index].supersetGroupId.trim()
+          : '';
+        if (!rawGroup) return null;
+
+        const siblings = [];
+        for (let i = 0; i < list.length; i++) {
+          const g = typeof list[i].supersetGroupId === 'string' ? list[i].supersetGroupId.trim() : '';
+          if (g === rawGroup) siblings.push(i);
+        }
+        if (siblings.length < 2) return null;
+        const subPos = siblings.indexOf(index);
+        if (subPos < 0) return null;
+
+        const distinct = [];
+        for (const item of list) {
+          const g = typeof item.supersetGroupId === 'string' ? item.supersetGroupId.trim() : '';
+          if (g && distinct.indexOf(g) === -1) distinct.push(g);
+        }
+        const gIdx = distinct.indexOf(rawGroup);
+        if (gIdx < 0) return null;
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+        const letter = gIdx < letters.length ? letters[gIdx] : 'S' + (gIdx + 1);
+        return letter + (subPos + 1);
+      }
+
+      function estimateDurationMinutes(list) {
+        const totalSets = list.reduce((sum, ex) => sum + (Array.isArray(ex.sets) ? ex.sets.length : 0), 0);
+        if (totalSets === 0) return 0;
+        const seconds = list.reduce((acc, ex) => {
+          const count = Array.isArray(ex.sets) ? ex.sets.length : 0;
+          const rest = Math.max(30, Number(ex.customRestDuration) || 90);
+          return acc + count * 45 + Math.max(0, count - 1) * rest + 90;
+        }, 0);
+        return Math.max(10, Math.round(seconds / 60));
+      }
+
+      function resolveTitle(dto) {
+        const raw = typeof dto.name === 'string' ? dto.name.trim() : '';
+        if (raw) return raw;
+        return getLang() === 'zh' ? '新训练计划' : 'New Workout Routine';
+      }
+
+      function buildPlainText(dto) {
+        const zh = getLang() === 'zh';
+        const list = orderedExercises(dto);
+        const totalSets = list.reduce((sum, ex) => sum + (Array.isArray(ex.sets) ? ex.sets.length : 0), 0);
+        const estMin = estimateDurationMinutes(list);
+        const title = resolveTitle(dto);
+
+        const lines = [];
+        lines.push('# ' + title);
+        lines.push(zh
+          ? `${list.length} 个动作 · ${totalSets} 组 · 约 ${estMin} 分钟`
+          : `${list.length} Exercises · ${totalSets} Sets · ~${estMin} min`);
+
+        if (dto.notes && String(dto.notes).trim()) {
+          lines.push('');
+          lines.push('> ' + String(dto.notes).trim());
+        }
+
+        list.forEach((ex, idx) => {
+          lines.push('');
+          const ss = computeSupersetLabel(idx, list);
+          const prefix = ss ? `[${ss}] ` : '';
+          const name = (ex.exerciseName && String(ex.exerciseName).trim()) || ex.exerciseSlug || 'Exercise';
+          const restSec = Math.round(Number(ex.customRestDuration) || 90);
+          const restStr = zh ? `组间 ${restSec}秒` : `Rest ${restSec}s`;
+          const ruleLabel = labelProgression(ex);
+          const headerParts = [`${idx + 1}. **${prefix}${name}**`, restStr];
+          if (ruleLabel) headerParts.push(ruleLabel);
+          lines.push(headerParts.join(' · '));
+
+          if (ex.notes && String(ex.notes).trim()) {
+            lines.push('   > ' + String(ex.notes).trim());
+          }
+
+          const sets = (Array.isArray(ex.sets) ? ex.sets : [])
+            .slice()
+            .sort((a, b) => (Number(a.setNumber) || 0) - (Number(b.setNumber) || 0));
+          sets.forEach((s, sIdx) => {
+            const num = Number(s.setNumber) > 0 ? Number(s.setNumber) : sIdx + 1;
+            const st = resolveSetType(s.setTypeRaw);
+            let badge = '';
+            if (st) {
+              if (st.short === 'B' && Number(s.backoffDropPercent) > 0) {
+                badge = ` [${st.short} -${Math.round(Number(s.backoffDropPercent))}%]`;
+              } else {
+                badge = ` [${st.short}]`;
+              }
+            }
+            const setLabel = zh ? `第 ${num} 组` : `Set ${num}`;
+            lines.push(`   - ${setLabel}${badge}: ${formatSetTarget(s)}`);
+          });
+        });
+
+        lines.push('');
+        lines.push('---');
+        lines.push('Liftpen · https://apps.apple.com/app/id6838532245');
+        return lines.join('\n');
+      }
+
+      function renderError() {
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('routineView').classList.add('hidden');
+        const errorState = document.getElementById('errorState');
+        errorState.classList.remove('hidden');
+
+        const zh = getLang() === 'zh';
+        const titleEl = document.getElementById('errorTitle');
+        const descEl = document.getElementById('errorDesc');
+        const fallbackBtn = document.getElementById('fallbackOpenBtn');
+
+        if (state.errorCode === 'UNSUPPORTED_BROWSER') {
+          titleEl.textContent = zh ? '当前内置浏览器暂不支持直接预览' : 'Preview unavailable in this browser';
+          descEl.textContent = zh
+            ? '请点击右上角「···」选择在 Safari 中打开，或直接点下方按钮在 Liftpen 中导入此训练计划。'
+            : 'Open this link in Safari to preview all sets, or tap below to open directly in Liftpen.';
+          if (state.compressedBytes || state.rawZToken) {
+            fallbackBtn.href = buildLiftpenDeepLink(null, state.compressedBytes, state.rawZToken);
+            fallbackBtn.classList.remove('hidden');
+          } else {
+            fallbackBtn.classList.add('hidden');
+          }
+          return;
+        }
+
+        fallbackBtn.classList.add('hidden');
+        if (state.errorCode === 'PAYLOAD_TOO_LARGE' || state.errorCode === 'COMPRESSED_TOO_LARGE') {
+          titleEl.textContent = zh ? '训练计划数据超出安全上限' : 'Routine payload exceeds safety limit';
+          descEl.textContent = zh
+            ? '该分享链接的数据体积异常，已为您的浏览器安全拦截。请向分享者重新获取训练计划链接或 .wbtemplate 文件。'
+            : 'This link exceeds the local safety limit and was blocked. Ask your friend to re-share the routine or send a .wbtemplate file.';
+        } else {
+          titleEl.textContent = zh ? '无法读取此训练计划链接' : 'Unable to read this workout link';
+          descEl.textContent = zh
+            ? '链接可能不完整、被截断，或未包含有效的训练计划数据。请确认复制了完整网址后重试。'
+            : 'The link appears incomplete or malformed. Please make sure the entire URL was copied and try again.';
+        }
+      }
+
+      function renderRoutine() {
+        const dto = state.dto;
+        if (!dto) {
+          renderError();
+          return;
+        }
+
+        const zh = getLang() === 'zh';
+        const list = orderedExercises(dto);
+        const totalSets = list.reduce((sum, ex) => sum + (Array.isArray(ex.sets) ? ex.sets.length : 0), 0);
+        const estMin = estimateDurationMinutes(list);
+        const title = resolveTitle(dto);
+
+        document.title = title + ' — Liftpen';
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('errorState').classList.add('hidden');
+        document.getElementById('routineView').classList.remove('hidden');
+
+        document.getElementById('routineTitle').textContent = title;
+        document.getElementById('statExercises').textContent = String(list.length);
+        document.getElementById('statSets').textContent = String(totalSets);
+        document.getElementById('statDuration').textContent = estMin > 0
+          ? (zh ? `~${estMin}分` : `~${estMin}m`)
+          : '—';
+
+        // Muscle pills
+        const pillContainer = document.getElementById('musclePills');
+        pillContainer.replaceChildren();
+        const seenMuscles = new Set();
+        for (const ex of list) {
+          const lbl = labelMuscle(ex.primaryMuscleRaw);
+          if (lbl && !seenMuscles.has(lbl)) {
+            seenMuscles.add(lbl);
+          }
+        }
+        if (seenMuscles.size === 0 && dto.muscleSummaryTag && String(dto.muscleSummaryTag).trim()) {
+          seenMuscles.add(String(dto.muscleSummaryTag).trim());
+        }
+        if (seenMuscles.size > 0) {
+          pillContainer.classList.remove('hidden');
+          for (const tag of seenMuscles) {
+            const pill = document.createElement('span');
+            pill.className = 'muscle-pill';
+            pill.textContent = tag;
+            pillContainer.appendChild(pill);
+          }
+        } else {
+          pillContainer.classList.add('hidden');
+        }
+
+        // Routine notes
+        const notesEl = document.getElementById('routineNotes');
+        const notesText = dto.notes ? String(dto.notes).trim() : '';
+        if (notesText) {
+          notesEl.textContent = notesText;
+          notesEl.classList.remove('hidden');
+        } else {
+          notesEl.textContent = '';
+          notesEl.classList.add('hidden');
+        }
+
+        // Open in Liftpen deep link (backward compatible with v1.0-v1.2.0 when <= 8 KB)
+        const openBtn = document.getElementById('openInAppBtn');
+        openBtn.href = buildLiftpenDeepLink(state.jsonBytes, state.compressedBytes, state.rawZToken);
+
+        // Copy button default text
+        const copyLabel = document.getElementById('copyTextLabel');
+        if (!state.copiedTimer) {
+          copyLabel.textContent = zh ? '复制纯文本计划' : 'Copy Plain-Text Plan';
+        }
+
+        // Render exercise cards strictly with safe DOM APIs (textContent only)
+        const listEl = document.getElementById('exerciseList');
+        listEl.replaceChildren();
+
+        if (list.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'ex-card';
+          empty.textContent = zh ? '该计划暂未添加动作。' : 'No exercises in this routine yet.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        list.forEach((ex, idx) => {
+          const card = document.createElement('article');
+          card.className = 'ex-card';
+
+          const head = document.createElement('div');
+          head.className = 'ex-head';
+
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'ex-title-wrap';
+
+          const ss = computeSupersetLabel(idx, list);
+          const idxBadge = document.createElement('span');
+          idxBadge.className = ss ? 'ex-index superset' : 'ex-index';
+          idxBadge.textContent = ss || String(idx + 1);
+          titleWrap.appendChild(idxBadge);
+
+          const nameEl = document.createElement('h2');
+          nameEl.className = 'ex-name';
+          nameEl.textContent = (ex.exerciseName && String(ex.exerciseName).trim()) || ex.exerciseSlug || (zh ? '未命名动作' : 'Exercise');
+          titleWrap.appendChild(nameEl);
+
+          head.appendChild(titleWrap);
+          card.appendChild(head);
+
+          // Meta chips (muscle, rest duration, progression rule)
+          const meta = document.createElement('div');
+          meta.className = 'ex-meta';
+
+          const muscleLbl = labelMuscle(ex.primaryMuscleRaw);
+          if (muscleLbl) {
+            const mChip = document.createElement('span');
+            mChip.className = 'meta-chip';
+            mChip.textContent = muscleLbl;
+            meta.appendChild(mChip);
+          }
+
+          const restSec = Math.round(Number(ex.customRestDuration) || 90);
+          const restChip = document.createElement('span');
+          restChip.className = 'meta-chip';
+          restChip.textContent = zh ? `组间休息 ${restSec}秒` : `Rest ${restSec}s`;
+          meta.appendChild(restChip);
+
+          const progLbl = labelProgression(ex);
+          if (progLbl) {
+            const pChip = document.createElement('span');
+            pChip.className = 'meta-chip rule';
+            pChip.textContent = progLbl;
+            meta.appendChild(pChip);
+          }
+          card.appendChild(meta);
+
+          const exNotes = ex.notes ? String(ex.notes).trim() : '';
+          if (exNotes) {
+            const exNoteEl = document.createElement('div');
+            exNoteEl.className = 'ex-note';
+            exNoteEl.textContent = exNotes;
+            card.appendChild(exNoteEl);
+          }
+
+          const setRows = document.createElement('div');
+          setRows.className = 'set-rows';
+          const sets = (Array.isArray(ex.sets) ? ex.sets : [])
+            .slice()
+            .sort((a, b) => (Number(a.setNumber) || 0) - (Number(b.setNumber) || 0));
+
+          sets.forEach((s, sIdx) => {
+            const row = document.createElement('div');
+            row.className = 'set-row';
+
+            const left = document.createElement('div');
+            left.className = 'set-left';
+
+            const numEl = document.createElement('span');
+            numEl.className = 'set-num';
+            const displayNum = Number(s.setNumber) > 0 ? Number(s.setNumber) : sIdx + 1;
+            numEl.textContent = zh ? `第 ${displayNum} 组` : `Set ${displayNum}`;
+            left.appendChild(numEl);
+
+            const st = resolveSetType(s.setTypeRaw);
+            if (st) {
+              const badgeEl = document.createElement('span');
+              badgeEl.className = 'set-type-badge ' + st.cls;
+              let text = st[getLang()];
+              if (st.short === 'B' && Number(s.backoffDropPercent) > 0) {
+                text += ' -' + Math.round(Number(s.backoffDropPercent)) + '%';
+              }
+              badgeEl.textContent = text;
+              left.appendChild(badgeEl);
+            }
+
+            const targetEl = document.createElement('span');
+            targetEl.className = 'set-target';
+            targetEl.textContent = formatSetTarget(s);
+
+            row.appendChild(left);
+            row.appendChild(targetEl);
+            setRows.appendChild(row);
+          });
+
+          card.appendChild(setRows);
+          listEl.appendChild(card);
+        });
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', state.lang);
+        document.documentElement.setAttribute('lang', state.lang === 'zh' ? 'zh-Hans' : 'en');
+        try { localStorage.setItem('liftpen_lang', state.lang); } catch (_) {}
+        if (state.dto) {
+          renderRoutine();
+        } else if (state.errorCode) {
+          renderError();
+        }
+      }
+
+      function setUnit(unit) {
+        state.unit = unit === 'lbs' ? 'lbs' : 'kg';
+        document.getElementById('unitKgBtn').classList.toggle('active', state.unit === 'kg');
+        document.getElementById('unitLbsBtn').classList.toggle('active', state.unit === 'lbs');
+        if (state.dto) {
+          renderRoutine();
+        }
+      }
+
+      async function copyPlainText() {
+        if (!state.dto) return;
+        const text = buildPlainText(state.dto);
+        let ok = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch (_) {}
+        }
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, text.length); } catch (_) {}
+          try { ok = document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        if (ok) {
+          const btn = document.getElementById('copyTextBtn');
+          const lbl = document.getElementById('copyTextLabel');
+          btn.classList.add('copied');
+          lbl.textContent = getLang() === 'zh' ? '已复制到剪贴板 ✓' : 'Copied to Clipboard ✓';
+          if (state.copiedTimer) clearTimeout(state.copiedTimer);
+          state.copiedTimer = setTimeout(() => {
+            state.copiedTimer = null;
+            btn.classList.remove('copied');
+            lbl.textContent = getLang() === 'zh' ? '复制纯文本计划' : 'Copy Plain-Text Plan';
+          }, 2200);
+        }
+      }
+
+      function downloadWBTemplate() {
+        if (!state.dto) return;
+        const pretty = JSON.stringify(state.dto, null, 2);
+        const blob = new Blob([pretty], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const safeBase = resolveTitle(state.dto)
+          .replace(/[\\/:?%*"<>|]/g, '_')
+          .replace(/\s+/g, '_')
+          .slice(0, 48) || 'Liftpen_Routine';
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = safeBase + '.wbtemplate';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      async function loadFromCurrentLocation() {
+        const result = await decodeRoutineFromParts(window.location.hash, window.location.search);
+        if (result && result.dto) {
+          state.dto = result.dto;
+          state.jsonBytes = result.jsonBytes;
+          state.compressedBytes = result.compressedBytes;
+          state.rawZToken = result.rawZToken;
+          state.errorCode = null;
+          try {
+            renderRoutine();
+          } catch (_) {
+            state.dto = null;
+            state.jsonBytes = null;
+            state.errorCode = 'INVALID_SCHEMA';
+            renderError();
+          }
+        } else {
+          state.dto = null;
+          state.jsonBytes = null;
+          state.compressedBytes = (result && result.compressedBytes) || null;
+          state.errorCode = (result && result.errorCode) || 'INVALID_PAYLOAD';
+          state.rawZToken = (result && result.rawZToken) || null;
+          renderError();
+        }
+      }
+
+      async function init() {
+        // Detect China in-app browsers (WeChat, QQ, Xiaohongshu, Douyin, Weibo)
+        const ua = navigator.userAgent || '';
+        if (/micromessenger|qq\/|mqqbrowser|xhs|xiaohongshu|bytedancewebview|aweme|weibo/i.test(ua)) {
+          document.getElementById('inappBanner').classList.add('visible');
+        }
+
+        let savedLang = null;
+        try { savedLang = localStorage.getItem('liftpen_lang') || localStorage.getItem('ironally_lang'); } catch (_) {}
+        const initialLang = (savedLang === 'zh' || (!savedLang && navigator.language && navigator.language.toLowerCase().startsWith('zh')))
+          ? 'zh'
+          : 'en';
+        state.lang = initialLang;
+        document.documentElement.setAttribute('data-lang', initialLang);
+        document.documentElement.setAttribute('lang', initialLang === 'zh' ? 'zh-Hans' : 'en');
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+          applyLanguage(state.lang === 'zh' ? 'en' : 'zh');
+        });
+        document.getElementById('unitKgBtn').addEventListener('click', () => setUnit('kg'));
+        document.getElementById('unitLbsBtn').addEventListener('click', () => setUnit('lbs'));
+        document.getElementById('copyTextBtn').addEventListener('click', copyPlainText);
+        document.getElementById('downloadFileBtn').addEventListener('click', downloadWBTemplate);
+
+        await loadFromCurrentLocation();
+      }
+
+      window.addEventListener('hashchange', () => {
+        loadFromCurrentLocation();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

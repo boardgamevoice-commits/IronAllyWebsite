@@ -11,6 +11,26 @@
   to = "/terms.html"
   status = 200
 
+[[redirects]]
+  from = "/t"
+  to = "/template.html"
+  status = 200
+
+[[redirects]]
+  from = "/t/"
+  to = "/template.html"
+  status = 200
+
+[[redirects]]
+  from = "/template"
+  to = "/template.html"
+  status = 200
+
+[[redirects]]
+  from = "/template/"
+  to = "/template.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -19,3 +39,9 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline';"
+
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

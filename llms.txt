@@ -23,7 +23,7 @@ Liftpen (formerly IronAlly) is a native strength training app for iPhone, iPad, 
 
 - Category: Health & Fitness
 - Platform: iPhone, iPad, Apple Watch (iOS 18.0+, iPadOS 18.0+, watchOS 11.0+)
-- Version: 1.2.0
+- Version: 1.2.1
 - Price: Free core tracker; Liftpen Pro $6.99/month or $49.99/year (with transparent 7-day free trial)
 - Account required: No
 - Offline capable: Yes (100% of core logging, multi-gym profiles, AI Markdown exporter, workout calendar, widgets, Watch queue, Toolbox timers, 1,157 animated exercises, and charts)

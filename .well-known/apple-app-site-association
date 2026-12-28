@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KFV95PX9HR.com.fancy.workoutbuddy.app"],
+        "components": [
+          { "/": "/t", "comment": "Shared workout routine link" },
+          { "/": "/t/", "comment": "Shared workout routine link (trailing slash)" },
+          { "/": "/template", "comment": "Shared workout routine alias" },
+          { "/": "/template/", "comment": "Shared workout routine alias (trailing slash)" }
+        ]
+      }
+    ]
+  }
+}
